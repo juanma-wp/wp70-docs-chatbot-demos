@@ -1,0 +1,29 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/Automattic/agents-api/archive/c1183c44f7d6ef21e162b5ac42532c27f8ff7d22.zip"
+			},
+			"options": { "activate": true }
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/docs-chatbot-ai-client/docs-chatbot-ai-client.php"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/docs-chatbot-agents-api/docs-chatbot-agents-api.php"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/seed-docs.php"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/smoke-tests.php"
+		}
+	]
+}

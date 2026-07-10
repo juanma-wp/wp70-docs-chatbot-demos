@@ -1,0 +1,40 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Docs Chatbot — Core AI Client (WP 7.0 demo)",
+		"description": "Front-end docs chatbot built directly on WordPress 7.0 core (AI Client + Abilities API). Add your AI provider API key in wp-admin, then chat with the seeded Acme Notes docs.",
+		"author": "juanma-wp"
+	},
+	"preferredVersions": {
+		"wp": "latest",
+		"php": "8.2"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin"
+		},
+		{
+			"step": "unzip",
+			"zipFile": {
+				"resource": "url",
+				"url": "https://github.com/juanma-wp/wp70-docs-chatbot-demos/archive/refs/heads/main.zip"
+			},
+			"extractToPath": "/tmp/demos"
+		},
+		{
+			"step": "mv",
+			"fromPath": "/tmp/demos/wp70-docs-chatbot-demos-main/demo-ai-client-chatbot",
+			"toPath": "/wordpress/wp-content/plugins/docs-chatbot-ai-client"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/docs-chatbot-ai-client/docs-chatbot-ai-client.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/tmp/demos/wp70-docs-chatbot-demos-main/sample-docs/seed-docs.php';"
+		}
+	]
+}

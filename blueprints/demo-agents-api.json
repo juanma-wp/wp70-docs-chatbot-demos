@@ -1,0 +1,57 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Docs Chatbot — Agents API (WP 7.0 demo)",
+		"description": "Front-end docs chatbot built on the Automattic Agents API substrate with server-side conversation sessions. Add your AI provider API key in wp-admin, then chat with the seeded Acme Notes docs.",
+		"author": "juanma-wp"
+	},
+	"preferredVersions": {
+		"wp": "latest",
+		"php": "8.2"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin"
+		},
+		{
+			"step": "unzip",
+			"zipFile": {
+				"resource": "url",
+				"url": "https://github.com/Automattic/agents-api/archive/c1183c44f7d6ef21e162b5ac42532c27f8ff7d22.zip"
+			},
+			"extractToPath": "/tmp/agents"
+		},
+		{
+			"step": "mv",
+			"fromPath": "/tmp/agents/agents-api-c1183c44f7d6ef21e162b5ac42532c27f8ff7d22",
+			"toPath": "/wordpress/wp-content/plugins/agents-api"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/agents-api/agents-api.php"
+		},
+		{
+			"step": "unzip",
+			"zipFile": {
+				"resource": "url",
+				"url": "https://github.com/juanma-wp/wp70-docs-chatbot-demos/archive/refs/heads/main.zip"
+			},
+			"extractToPath": "/tmp/demos"
+		},
+		{
+			"step": "mv",
+			"fromPath": "/tmp/demos/wp70-docs-chatbot-demos-main/demo-agents-api-chatbot",
+			"toPath": "/wordpress/wp-content/plugins/docs-chatbot-agents-api"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/docs-chatbot-agents-api/docs-chatbot-agents-api.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/tmp/demos/wp70-docs-chatbot-demos-main/sample-docs/seed-docs.php';"
+		}
+	]
+}

@@ -1,0 +1,7 @@
+{
+	"core": "https://wordpress.org/wordpress-7.0.1.zip",
+	"plugins": [
+		".",
+		"https://github.com/Automattic/agents-api/archive/c1183c44f7d6ef21e162b5ac42532c27f8ff7d22.zip"
+	]
+}

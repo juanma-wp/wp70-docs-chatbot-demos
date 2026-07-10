@@ -1,0 +1,168 @@
+/* Docs chatbot widget — shared visual language across both demos. */
+
+.dcac-widget,
+.dcaa-widget {
+	--dc-accent: #3858e9;
+	position: fixed;
+	right: 1.25rem;
+	bottom: 1.25rem;
+	z-index: 99999;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.dcac-fab,
+.dcaa-fab {
+	width: 3.25rem;
+	height: 3.25rem;
+	border: none;
+	border-radius: 50%;
+	background: var(--dc-accent);
+	font-size: 1.4rem;
+	cursor: pointer;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.dcac-panel,
+.dcaa-panel {
+	position: absolute;
+	right: 0;
+	bottom: 4.25rem;
+	width: min(22rem, calc(100vw - 2.5rem));
+	height: 28rem;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	color: #1e1e1e;
+	border-radius: 0.75rem;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+	overflow: hidden;
+}
+
+.dcac-panel[hidden],
+.dcaa-panel[hidden] {
+	display: none;
+}
+
+.dcac-header,
+.dcaa-header {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.6rem 0.9rem;
+	background: var(--dc-accent);
+	color: #fff;
+}
+
+.dcac-header button,
+.dcaa-header button {
+	margin-left: auto;
+	border: none;
+	background: transparent;
+	color: #fff;
+	font-size: 1.2rem;
+	cursor: pointer;
+}
+
+.dcac-engine,
+.dcaa-engine {
+	font-size: 0.7rem;
+	padding: 0.1rem 0.45rem;
+	border-radius: 1rem;
+	background: rgba(255, 255, 255, 0.22);
+}
+
+.dcac-messages,
+.dcaa-messages {
+	flex: 1;
+	overflow-y: auto;
+	padding: 0.9rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.dcac-msg,
+.dcaa-msg {
+	max-width: 85%;
+	padding: 0.5rem 0.7rem;
+	border-radius: 0.6rem;
+	background: #f0f0f1;
+	align-self: flex-start;
+}
+
+.dcac-msg.is-user,
+.dcaa-msg.is-user {
+	background: var(--dc-accent);
+	color: #fff;
+	align-self: flex-end;
+}
+
+.dcac-msg.is-error,
+.dcaa-msg.is-error {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.dcac-msg p,
+.dcaa-msg p {
+	margin: 0;
+	white-space: pre-wrap;
+}
+
+.dcac-sources,
+.dcaa-sources {
+	margin: 0.4rem 0 0;
+	padding: 0 0 0 1rem;
+	font-size: 0.8rem;
+}
+
+.dcac-sources[hidden],
+.dcaa-sources[hidden] {
+	display: none;
+}
+
+.dcac-typing,
+.dcaa-typing {
+	margin: 0;
+	padding: 0 0.9rem 0.5rem;
+	font-style: italic;
+	color: #757575;
+}
+
+.dcac-typing[hidden],
+.dcaa-typing[hidden] {
+	display: none;
+}
+
+.dcac-form,
+.dcaa-form {
+	display: flex;
+	gap: 0.5rem;
+	padding: 0.7rem;
+	border-top: 1px solid #e0e0e0;
+}
+
+.dcac-form input,
+.dcaa-form input {
+	flex: 1;
+	padding: 0.45rem 0.6rem;
+	border: 1px solid #c3c4c7;
+	border-radius: 0.4rem;
+}
+
+.dcac-form button,
+.dcaa-form button {
+	border: none;
+	border-radius: 0.4rem;
+	padding: 0.45rem 0.9rem;
+	background: var(--dc-accent);
+	color: #fff;
+	cursor: pointer;
+}
+
+.dcac-form button[disabled],
+.dcaa-form button[disabled] {
+	opacity: 0.6;
+	cursor: wait;
+}
