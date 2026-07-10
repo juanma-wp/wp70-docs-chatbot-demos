@@ -19,39 +19,22 @@ search tool, same widget UX; only the substrate changes.
 
 ## Which approach is better?
 
-Both demos were built and verified end-to-end against a real provider
-(Anthropic, on WordPress Studio). Verdict from that experience:
+**Use the core AI Client when the chatbot is the whole feature.** Its value
+is simplicity and stability: WordPress 7.0 core only, no extra plugins, an
+agent loop of ~40 lines you fully own and can read in one sitting. For
+"answer questions about my content," this is all you need.
 
-**For a docs chatbot today, direct-to-core wins, and it isn't close.**
-Core's APIs turned out to be genuinely well-designed for this use case:
-`using_abilities()` + `WP_AI_Client_Ability_Function_Resolver` reduce the
-whole agent loop to ~40 readable lines, nothing in the critical path is
-pre-release, and every problem hit during development was fixable locally
-the same day (a rejected `temperature` parameter, thinking-by-default models
-— one-line fixes we owned).
+**Use the Agents API when the chatbot is the first step toward something
+bigger.** Its value is the substrate you don't have to build: server-side
+conversation sessions (core demo resends the full history every turn, so
+payload and token cost grow with the conversation), structured run outcomes
+for debugging, and a path to memory, budgets, approvals, external channels
+(Slack/Telegram), and multi-agent workflows. The trade-off: an extra plugin,
+still v0.x and moving fast.
 
-**The Agents API earns its place when the chatbot is the first step toward
-something bigger.** Its "almost declarative" promise did not survive first
-contact with a real provider: three v0.x seams (the `wp_agents_api_init`
-timing gap, raw ability names rejected as provider tool names, and the
-dormant conversation store) meant this demo ships a ~150-line custom runtime
-— more code than demo 1's entire loop. To the substrate's credit, an
-extension point existed for every problem: the architecture held, the
-defaults didn't. What you get in exchange is real: server-side sessions you
-didn't write (demo 1 resends the full history every turn — payload and token
-cost grow with the conversation), structured run outcomes that make failures
-pleasant to debug, and a roadmap you'd otherwise reinvent badly — memory
-with provenance, budgets, approvals, external channels, workflows.
-
-**Decision rule:** if the requirement is "answer questions about my docs,"
-build on core. Reach for the Agents API when you can already name the
-*second* feature — "…and remember returning visitors," "…and escalate to
-Slack," "…and take actions with approval."
-
-**Cross-cutting finding:** the sharpest failures in *both* stacks came from
-the provider-plugin layer (thinking-block signatures, parameter rejections),
-not from either architecture. The WordPress AI stack currently rests on a
-provider layer younger than everything above it.
+**Decision rule:** build on core until you can name the *second* feature —
+"…and remember returning visitors," "…and escalate to Slack," "…and take
+actions with approval." That's the moment the substrate pays for itself.
 
 ## Live demo (WordPress Playground)
 
